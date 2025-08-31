@@ -15,6 +15,11 @@ namespace MontyHallSimulator.Controllers
 
             try
             {
+                if (request.NoOfSimulations <= 0)
+                {
+                    return StatusCode(400, "Number of simulations must be greater than zero");
+                }
+                
                 int wins = 0;
                 var randomNo = new Random();
                 for (int i = 0; i < request.NoOfSimulations; i++)
@@ -50,7 +55,7 @@ namespace MontyHallSimulator.Controllers
             }
             catch (Exception e)
             {
-                return StatusCode(500, $"erroe occured: {e.Message}");
+                return StatusCode(500, $"error occured: {e.Message}");
             }
         }
     }
